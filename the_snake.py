@@ -4,12 +4,12 @@ import sys
 try:
     import pygame
 except ModuleNotFoundError:
-    print(
+    sys.stderr.write(
         'Ошибка: pygame не установлен.\n'
         'Активируйте виртуальное окружение и установите зависимости:\n'
         '  source .venv/bin/activate   (Linux/macOS)\n'
         '  .venv\\Scripts\\activate      (Windows)\n'
-        '  python -m pip install pygame'
+        '  python -m pip install pygame\n'
     )
     sys.exit(1)
 
