@@ -1,6 +1,17 @@
 import random
+import sys
 
-import pygame
+try:
+    import pygame
+except ModuleNotFoundError:
+    print(
+        'Ошибка: pygame не установлен.\n'
+        'Активируйте виртуальное окружение и установите зависимости:\n'
+        '  source .venv/bin/activate   (Linux/macOS)\n'
+        '  .venv\\Scripts\\activate      (Windows)\n'
+        '  python -m pip install pygame'
+    )
+    sys.exit(1)
 
 # Константы игрового поля
 WINDOW_WIDTH = 640
@@ -23,6 +34,7 @@ SMALL_FONT_SIZE = 32
 
 class GameObject:
     """Базовый класс для игровых объектов.
+
     Содержит общие атрибуты позиции и цвета, а также заготовку
     метода отрисовки.
     """
@@ -39,6 +51,7 @@ class GameObject:
 
     def draw(self):
         """Отрисовывает объект на игровом поле.
+
         Абстрактный метод, предназначенный для переопределения
         в дочерних классах.
         """
@@ -208,6 +221,7 @@ def handle_keys(game_object):
 
 def show_game_over(screen, score, font, small_font):
     """Показывает экран поражения со счётом и ждёт действия игрока.
+
     Args:
         screen: поверхность Pygame для отрисовки.
         score: количество набранных очков (съеденных яблок).
