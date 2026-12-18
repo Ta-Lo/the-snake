@@ -22,9 +22,7 @@ SMALL_FONT_SIZE = 32
 
 
 class GameObject:
-    
     """Базовый класс для игровых объектов.
-
     Содержит общие атрибуты позиции и цвета, а также заготовку
     метода отрисовки.
     """
@@ -40,9 +38,7 @@ class GameObject:
         self.body_color = None
 
     def draw(self):
-        
         """Отрисовывает объект на игровом поле.
-
         Абстрактный метод, предназначенный для переопределения
         в дочерних классах.
         """
@@ -50,7 +46,6 @@ class GameObject:
 
 
 class Apple(GameObject):
-    
     """Класс яблока — объекта, который поедает змейка."""
 
     def __init__(self):
@@ -210,10 +205,9 @@ def handle_keys(game_object):
             ):
                 game_object.next_direction = (1, 0)
 
-def show_game_over(screen, score, font, small_font):
-    
-    """Показывает экран поражения со счётом и ждёт действия игрока.
 
+def show_game_over(screen, score, font, small_font):
+    """Показывает экран поражения со счётом и ждёт действия игрока.
     Args:
         screen: поверхность Pygame для отрисовки.
         score: количество набранных очков (съеденных яблок).
@@ -261,7 +255,6 @@ def show_game_over(screen, score, font, small_font):
 
 
 def main():
-    
     """Основной игровой цикл программы."""
     pygame.init()
     screen = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
@@ -315,4 +308,3 @@ def main():
 
 if __name__ == '__main__':
     main()
-    
