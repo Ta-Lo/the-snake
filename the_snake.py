@@ -1,16 +1,7 @@
 import random
 
 
-- name: Install dependencies
-  run: |
-    pip install pygame
-    pip install pytest flake8
-
-- name: Run tests
-  env:
-    SDL_VIDEODRIVER: dummy
-    SDL_AUDIODRIVER: dummy
-  run: pytest
+import pygame
 
 # Константы игрового поля
 WINDOW_WIDTH = 640
