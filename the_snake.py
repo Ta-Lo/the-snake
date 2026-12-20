@@ -1,6 +1,5 @@
 import random
 
-
 import pygame
 
 # Константы игрового поля
