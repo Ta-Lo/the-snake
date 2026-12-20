@@ -1,17 +1,16 @@
 import random
 import sys
 
-try:
-    import pygame
-except ModuleNotFoundError:
-    sys.stderr.write(
-        'Ошибка: pygame не установлен.\n'
-        'Активируйте виртуальное окружение и установите зависимости:\n'
-        '  source .venv/bin/activate   (Linux/macOS)\n'
-        '  .venv\\Scripts\\activate      (Windows)\n'
-        '  python -m pip install pygame\n'
-    )
-    sys.exit(1)
+- name: Install dependencies
+  run: |
+    pip install pygame
+    pip install pytest flake8
+
+- name: Run tests
+  env:
+    SDL_VIDEODRIVER: dummy
+    SDL_AUDIODRIVER: dummy
+  run: pytest
 
 # Константы игрового поля
 WINDOW_WIDTH = 640
