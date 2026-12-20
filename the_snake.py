@@ -1,6 +1,5 @@
 import random
 
-import sys
 
 - name: Install dependencies
   run: |
